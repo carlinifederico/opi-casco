@@ -14,12 +14,12 @@
   "desc_es": "El set del subte en Gaussian splat queda flotando en tu cuarto, con Zulma en su marca y Opi a su lado. Se maneja con las manos.",
   "desc_en": "The subway set as a Gaussian splat floats in your room, with Zulma on her mark and Opi beside her. Driven with your hands.",
   "items_es": [
-   "Mover: pellizco con la mano derecha · Girar y escalar: pellizco con las dos manos",
+   "Mover: pellizco derecho · Girar: pellizco con las dos manos · Escala: desde el menú (Ubicar)",
    "Menú: mirá tu palma izquierda (o pellizco izquierdo quieto 1 s)",
    "Siempre en mixed reality (la sala se ve a través de los anteojos)"
   ],
   "items_en": [
-   "Move: right-hand pinch · Rotate and scale: pinch with both hands",
+   "Move: right pinch · Rotate: pinch with both hands · Scale: from the menu (Place)",
    "Menu: look at your left palm (or hold a left pinch 1 s)",
    "Always mixed reality (you see the room through the glasses)"
   ],
@@ -32,7 +32,7 @@
   "install_es": "Conectá las Aura por USB con depuración activada y usá este instalador (WebUSB), o adb install -r -g. Reemplaza a la v1 (misma app); convive con la de Quest.",
   "install_en": "Connect the Aura over USB with debugging on and use this installer (WebUSB), or adb install -r -g. It replaces v1 (same app); separate from the Quest one.",
   "size_mb": 77.7,
-  "versionCode": 8
+  "versionCode": 9
  },
  {
   "id": "2026-12-09_s02_subte_v2_mr",
@@ -49,11 +49,11 @@
   "desc_es": "La misma escena para el Quest 3: el set del subte flota en tu cuarto con la cámara del casco (passthrough), y se puede pasar a VR completo.",
   "desc_en": "The same scene for the Quest 3: the subway set floats in your room through the headset cameras (passthrough), and can switch to full VR.",
   "items_es": [
-   "Grip (o pellizco derecho) para mover · los dos grips para girar y escalar",
+   "Grip para mover · los dos grips para girar · escala desde el menú (botón ≡)",
    "Arriba del menú: Passthrough | VR completo (arranca en passthrough)"
   ],
   "items_en": [
-   "Grip (or right pinch) to move · both grips to rotate and scale",
+   "Grip to move · both grips to rotate · scale from the menu (≡ button)",
    "Top of the menu: Passthrough | Full VR (starts in passthrough)"
   ],
   "issues_es": [
@@ -65,7 +65,7 @@
   "install_es": "Instalá con este instalador (WebUSB) o adb install -r -g. Reemplaza a la v1 (misma app); convive con la versión de Fer.",
   "install_en": "Install with this installer (WebUSB) or adb install -r -g. It replaces v1 (same app); separate from Fer's version.",
   "size_mb": 71.2,
-  "versionCode": 8
+  "versionCode": 9
  },
  {
   "id": "2026-11-20_s09_v4_aura",
