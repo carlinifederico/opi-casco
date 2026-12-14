@@ -218,6 +218,7 @@ async function connect() {
     bar("push", 0, "");
     const r = await X.installApk({
       file: blob, pkg: x.pkg, grant: true,
+      device: /aura/i.test(x.platform || "") ? "aura" : /quest/i.test(x.platform || "") ? "quest" : "",
       onStatus: m => {
         if (m.stage === "push") bar("push", m.pct == null ? null : Math.min(m.pct, 95), m.total ? MB(m.sent) + " / " + MB(m.total) + " MB" : "");
         if (m.stage === "install" || m.stage === "launch") bar("push", 97, "");

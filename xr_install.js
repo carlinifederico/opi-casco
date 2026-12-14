@@ -101,9 +101,13 @@ function hasAdbInterface(dev) {
 }
 
 // Must run first in installApk (before any slow await) so requestDevice still has the click's user activation.
-async function pickRawDevice() {
+// want: "aura" (XREAL Aura puck, a Qualcomm USB id), "quest" (Meta) or nothing (Quest first, then anything).
+// With both headsets plugged in, an Aura build must not go to the Quest: if the wanted kind was never paired, the chooser opens.
+async function pickRawDevice(want) {
   const paired = (await navigator.usb.getDevices()).filter(hasAdbInterface);
-  if (paired.length) return paired.find((d) => d.vendorId === META_VENDOR_ID) || paired[0];
+  const meta = (d) => d.vendorId === META_VENDOR_ID;
+  const hit = want === "aura" ? paired.find((d) => !meta(d)) : want === "quest" ? paired.find(meta) : (paired.find(meta) || paired[0]);
+  if (hit) return hit;
   try {
     return await navigator.usb.requestDevice({ filters: [ADB_IFACE] });
   } catch (e) {
@@ -213,7 +217,7 @@ const PM_HINTS = {
 // ---------- installApk ----------
 let busy = false;
 
-export async function installApk({ file, url, pkg, activity, onStatus, grant = false } = {}) {
+export async function installApk({ file, url, pkg, activity, onStatus, grant = false, device = "" } = {}) {
   const status = (stage, pct, msg_en, msg_es, extra) => {
     try { onStatus && onStatus({ stage, pct, msg_en, msg_es, ...extra }); } catch (e) { console.warn("onStatus threw", e); }
   };
@@ -237,7 +241,7 @@ export async function installApk({ file, url, pkg, activity, onStatus, grant = f
   try {
     // 1-2. Device first: requestDevice needs the click's user activation, which expires after a few seconds.
     status("device", null, "Choose the headset in the browser's USB list…", "Elegí el visor en la lista USB del navegador…");
-    raw = await pickRawDevice();
+    raw = await pickRawDevice(device);
     const L = await libs;
 
     // APK bytes as a stream (never fully in memory).
