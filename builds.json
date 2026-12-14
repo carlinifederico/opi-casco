@@ -1,5 +1,21 @@
 [
  {
+  "id": "opi_splat_rig_viewer_aura",
+  "date": "2026-12-14",
+  "scene": "Opi · Gaussian splat con rig",
+  "version": "v1",
+  "platform": "XREAL Aura",
+  "pkg": "com.threedar.opi.splatrig.aura",
+  "file": "2026-12-14_OPI_SplatRig_Aura.apk",
+  "url": "apk/2026-12-14_OPI_SplatRig_Aura.apk",
+  "title_es": "Opi en splat con rig para Aura",
+  "title_en": "Opi splat with a rig for Aura",
+  "install_es": "Conectá las Aura por USB con la depuración activada.",
+  "install_en": "Plug the Aura in over USB with debugging on.",
+  "size_mb": 74.9,
+  "versionCode": 1
+ },
+ {
   "id": "opi_splat_viewer_aura",
   "date": "2026-12-10",
   "scene": "Opi · Gaussian splat",
