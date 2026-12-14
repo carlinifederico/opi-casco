@@ -236,7 +236,7 @@ export async function installApk({ file, url, pkg, activity, onStatus, grant = f
   let adb = null, raw = null, remote = null, pushed = false;
   try {
     // 1-2. Device first: requestDevice needs the click's user activation, which expires after a few seconds.
-    status("device", null, "Choose the Quest in the browser's USB list…", "Elegí el Quest en la lista USB del navegador…");
+    status("device", null, "Choose the headset in the browser's USB list…", "Elegí el visor en la lista USB del navegador…");
     raw = await pickRawDevice();
     const L = await libs;
 
@@ -284,17 +284,34 @@ export async function installApk({ file, url, pkg, activity, onStatus, grant = f
       transform(chunk, ctl) { sent += chunk.byteLength; report(false); ctl.enqueue(chunk); },
     });
     report(true);
-    const sync = await adb.sync();
-    try {
-      pushed = true;
-      await sync.write({ filename: remote, file: source().pipeThrough(counter), permission: 0o644 });
-    } finally {
-      try { await sync.dispose(); } catch {}
+    // Pushed in 1 MB parts, one sync session each, then joined on the device: the XREAL Aura puck drops USB
+    // during one long push (2026-12-14), while separate 1 MB pushes get through. Same result on the Quest.
+    const parts = remote + ".parts", PART = 1 << 20;
+    await shell(adb, `rm -rf ${shQuote(parts)}; mkdir -p ${shQuote(parts)}`);
+    pushed = true;
+    const reader = source().pipeThrough(counter).getReader();
+    let buf = [], bufLen = 0, idx = 0, ended = false;
+    while (!ended) {
+      const r = await reader.read();
+      if (r.done) ended = true; else { buf.push(r.value); bufLen += r.value.byteLength; }
+      if (bufLen >= PART || (ended && bufLen)) {
+        const blob = new Blob(buf); buf = []; bufLen = 0;
+        const sync = await adb.sync();
+        try {
+          await sync.write({ filename: parts + "/p_" + String(idx++).padStart(5, "0"), file: blob.stream(), permission: 0o644 });
+        } finally {
+          try { await sync.dispose(); } catch {}
+        }
+      }
     }
     report(true);
     if (total && sent !== total)
       throw xerr("fetch", `The APK transfer was incomplete (${sent} of ${total} bytes).`,
         `La transferencia del APK quedó incompleta (${sent} de ${total} bytes).`);
+    const join = await shell(adb, `cat ${shQuote(parts)}/p_* > ${shQuote(remote)} && rm -rf ${shQuote(parts)} && echo OPI_JOINED`);
+    if (!/OPI_JOINED/.test(join.out))
+      throw xerr("push", "Could not put the APK together on the headset: " + (join.out || "(no output)"),
+        "No se pudo armar el APK en el visor: " + (join.out || "(sin salida)"));
 
     // 5. Install.
     status("install", null, "Installing on the headset (this can take a minute)…", "Instalando en el visor (puede tardar un minuto)…");
@@ -333,7 +350,7 @@ export async function installApk({ file, url, pkg, activity, onStatus, grant = f
     throw xerr("unknown", "Install error: " + msgOf(e), "Error de instalación: " + msgOf(e), e);
   } finally {
     if (adb) {
-      if (pushed && remote) { try { await shell(adb, `rm -f ${shQuote(remote)}`); } catch {} }
+      if (pushed && remote) { try { await shell(adb, `rm -rf ${shQuote(remote)} ${shQuote(remote + ".parts")}`); } catch {} }
       try { await adb.close(); } catch {}
     }
     if (raw && raw.opened) { try { await raw.close(); } catch {} }
