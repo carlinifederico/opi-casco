@@ -1,5 +1,22 @@
 [
  {
+  "id": "2026-12-16_s02_subte_v3set_aura",
+  "date": "2026-12-16",
+  "scene": "S02 · Subte",
+  "version": "v3 set",
+  "platform": "XREAL Aura",
+  "pkg": "com.threedar.opisubte.aura",
+  "file": "2026-12-16_OPI_Subte_S02_v3set_aura.apk",
+  "url": "apk/2026-12-16_OPI_Subte_S02_v3set_aura.apk",
+  "thumb": "https://carlinifederico.github.io/opi-casco/thumbs/2026-12-16_s02_subte_v3set.webp",
+  "title_es": "Opi Subte, set modelado v3 para Aura",
+  "title_en": "Opi Subway, modelled set v3 for Aura",
+  "install_es": "Conectá las Aura por USB con la depuración activada.",
+  "install_en": "Plug the Aura in over USB with debugging on.",
+  "size_mb": 90,
+  "versionCode": 10
+ },
+ {
   "id": "opi_splat_rig_viewer_aura",
   "date": "2026-12-14",
   "scene": "Opi · Gaussian splat con rig",
