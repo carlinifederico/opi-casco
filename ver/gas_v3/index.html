@@ -1,0 +1,9 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OPI · Estación de servicio v3</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#040913;color:#dbe4ee;font:14px system-ui,sans-serif}canvas{display:block;touch-action:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
+#ui{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;align-items:center;padding:0 16px}#ui[hidden]{display:none}
+label{display:flex;align-items:center;gap:8px}input{width:130px;accent-color:#f2a93b;height:28px}button{background:none;color:inherit;border:1px solid #51637a;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}button:hover{border-color:#dbe4ee}</style>
+<div id="load">Cargando…</div>
+<div id="ui" hidden><label>Girar luz<input id="az" type="range" min="-180" max="180" value="0"></label><label>Altura luz<input id="el" type="range" min="-30" max="65" value="0"></label><button id="reset">Vista de la pintura</button></div>
+<script type="module" src="app.js"></script></html>
