@@ -1,5 +1,27 @@
 [
  {
+  "id": "2026-12-18_lucy_loop_v3_aura",
+  "date": "2026-12-18",
+  "scene": "Lucy en loop",
+  "version": "v3",
+  "platform": "XREAL Aura",
+  "pkg": "com.threedar.opi.lucyloop.aura",
+  "file": "2026-12-18_OPI_LucyLoop_v3_aura.apk",
+  "size_mb": 100.3,
+  "url": "apk/2026-12-18_OPI_LucyLoop_v3_aura.apk",
+  "thumb": "thumbs/2026-12-18_lucy_loop_v3.webp",
+  "title_es": "Lucy corre en loop v3 (Aura)",
+  "title_en": "Lucy running in a loop v3 (Aura)",
+  "desc_es": "Lucy, de 19 cm, corre en un circuito que no termina nunca.",
+  "desc_en": "Lucy, 19 cm tall, runs on a circuit that never ends.",
+  "items_es": [],
+  "items_en": [],
+  "issues_es": [],
+  "issues_en": [],
+  "install_es": "",
+  "install_en": ""
+ },
+ {
   "id": "2026-12-16_s02_subte_v3set_aura",
   "date": "2026-12-16",
   "scene": "S02 · Subte",
