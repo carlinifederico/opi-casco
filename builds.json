@@ -1,5 +1,27 @@
 [
  {
+  "id": "2026-12-21_lucy_loop_v5_aura",
+  "date": "2026-12-21",
+  "scene": "Lucy en loop",
+  "version": "v5",
+  "platform": "XREAL Aura",
+  "pkg": "com.threedar.opi.lucyloop.aura",
+  "file": "2026-12-21_OPI_LucyLoop_v5_aura.apk",
+  "size_mb": 93.4,
+  "url": "apk/2026-12-21_OPI_LucyLoop_v5_aura.apk",
+  "thumb": "thumbs/2026-12-21_lucy_loop_v5.webp",
+  "title_es": "Lucy corre en loop v5 (Aura)",
+  "title_en": "Lucy running in a loop v5 (Aura)",
+  "desc_es": "El bosque fluye lento alrededor de Lucy mientras corre.",
+  "desc_en": "The forest drifts slowly around Lucy as she runs.",
+  "items_es": [],
+  "items_en": [],
+  "issues_es": [],
+  "issues_en": [],
+  "install_es": "",
+  "install_en": ""
+ },
+ {
   "id": "2026-12-18_lucy_loop_v4_aura",
   "date": "2026-12-18",
   "scene": "Lucy en loop",
