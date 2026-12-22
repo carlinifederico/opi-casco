@@ -1,5 +1,27 @@
 [
  {
+  "id": "2026-12-22_gas_v5_aura",
+  "date": "2026-12-22",
+  "scene": "Estación de servicio",
+  "version": "v5",
+  "platform": "XREAL Aura",
+  "pkg": "com.threedar.opi.gas.aura",
+  "file": "2026-12-22_OPI_Gas_v5_aura.apk",
+  "size_mb": 97.9,
+  "url": "apk/2026-12-22_OPI_Gas_v5_aura.apk",
+  "thumb": "thumbs/2026-12-22_gas_v5.webp",
+  "title_es": "Estación de servicio v5 · luz principal con sombras (Aura)",
+  "title_en": "Gas station v5 · key light with shadows (Aura)",
+  "desc_es": "Solo el set, con el look de la pintura y una luz principal fuerte que proyecta sombras.",
+  "desc_en": "The set only, in the painting’s look, with one strong key light casting shadows.",
+  "items_es": [],
+  "items_en": [],
+  "issues_es": [],
+  "issues_en": [],
+  "install_es": "",
+  "install_en": ""
+ },
+ {
   "id": "2026-12-21_lucy_loop_v5_aura",
   "date": "2026-12-21",
   "scene": "Lucy en loop",
