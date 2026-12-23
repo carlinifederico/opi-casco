@@ -172,18 +172,23 @@ function download() {
   if (dlP) return dlP;
   dlP = (async () => {
     bar("dl", 0, "");
-    const res = await fetch("apk/" + encodeURIComponent(x.file));
-    if (!res.ok || !res.body) throw new Error("HTTP " + res.status);
-    const total = Number(res.headers.get("content-length")) || (x.size_mb || 0) * 1048576;
-    const rd = res.body.getReader(), parts = [];
-    let got = 0, last = 0;
-    for (;;) {
-      const { done, value } = await rd.read();
-      if (done) break;
-      parts.push(value); got += value.byteLength;
-      const now = performance.now();
-      if (now - last > 120) { last = now; bar("dl", total ? Math.min(99, Math.floor(got / total * 100)) : null, MB(got) + (total ? " / " + MB(total) : "") + " MB"); }
+    // An APK over GitHub's 100 MB per file comes in pieces (x.parts, in order; x.bytes = whole size).
+    const files = x.parts && x.parts.length ? x.parts : [x.file], parts = [];
+    let got = 0, last = 0, total = x.bytes || 0;
+    for (const f of files) {
+      const res = await fetch("apk/" + encodeURIComponent(f));
+      if (!res.ok || !res.body) throw new Error("HTTP " + res.status);
+      if (!total) total = Number(res.headers.get("content-length")) || (x.size_mb || 0) * 1048576;
+      const rd = res.body.getReader();
+      for (;;) {
+        const { done, value } = await rd.read();
+        if (done) break;
+        parts.push(value); got += value.byteLength;
+        const now = performance.now();
+        if (now - last > 120) { last = now; bar("dl", total ? Math.min(99, Math.floor(got / total * 100)) : null, MB(got) + (total ? " / " + MB(total) : "") + " MB"); }
+      }
     }
+    if (x.bytes && got !== x.bytes) throw new Error(got + " / " + x.bytes + " bytes");
     blob = new Blob(parts, { type: "application/vnd.android.package-archive" });
     bar("dl", 100, MB(blob.size) + " MB");
     return blob;
