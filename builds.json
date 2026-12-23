@@ -1,5 +1,27 @@
 [
  {
+  "id": "2026-12-23_opi_pelo_v2_aura",
+  "date": "2026-12-23",
+  "scene": "Opi",
+  "version": "v2",
+  "platform": "XREAL Aura",
+  "pkg": "com.threedar.opi.fur.aura",
+  "file": "2026-12-23_OPI_Pelo_v2_aura.apk",
+  "size_mb": 42.3,
+  "url": "apk/2026-12-23_OPI_Pelo_v2_aura.apk",
+  "thumb": "thumbs/2026-12-23_opi_pelo_v2.webp",
+  "title_es": "Opi con pelo v2 (Aura)",
+  "title_en": "Furry Opi v2 (Aura)",
+  "desc_es": "Agarralo y movelo: el pelo reacciona y una luz azul gira a su alrededor.",
+  "desc_en": "Grab him and move him: the fur reacts while a blue light circles him.",
+  "items_es": [],
+  "items_en": [],
+  "issues_es": [],
+  "issues_en": [],
+  "install_es": "",
+  "install_en": ""
+ },
+ {
   "id": "2026-12-22_lucy_loop_v7_aura",
   "date": "2026-12-22",
   "scene": "Lucy en loop",

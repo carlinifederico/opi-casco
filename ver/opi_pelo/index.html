@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opi toy fur azul</title>
+<meta name="claude:search" content="Visor 3D web de Opi con pelaje azul peinado en capas, estilo toon unlit. Se arrastra el muñeco y los pelos reaccionan con física; una luz azul gira a su alrededor y arrastrando el fondo se orbita la cámara.">
+<style>
+:root{color-scheme:dark;--bg:#3a3a39;--ink:#e8eef7;--dim:#b3bdcb}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+footer{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:16px;right:16px;display:flex;gap:8px 20px;align-items:center;justify-content:center;flex-wrap:wrap;pointer-events:none;color:var(--dim);font-size:14px;text-align:center}
+#logo{position:fixed;top:max(14px,env(safe-area-inset-top));left:16px;width:34px;height:34px;opacity:.85;pointer-events:none}
+#msg{position:fixed;inset:0;display:grid;place-items:center;color:var(--dim);pointer-events:none}
+</style>
+</head>
+<body>
+<img id="logo" src="brotaciones.png" alt="Brotaciones">
+<div id="msg">Cargando…</div>
+<footer>
+  <span>Arrastrá a Opi para moverlo, el fondo para girar</span>
+</footer>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+{
+  const msg = document.getElementById('msg');
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  document.body.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x3a3a39);
+  const cam = new THREE.PerspectiveCamera(26, 1, 0.01, 50);
+  const controls = new OrbitControls(cam, renderer.domElement);
+  controls.target.set(0, 0.49, 0);
+  controls.enableDamping = true; controls.enablePan = false;
+  controls.minDistance = 0.6; controls.maxDistance = 7;
+
+  // same shader and numbers as Unity's OpiFurToon
+  const uni = {
+    uKey: { value: new THREE.Vector3(0.314, 0.669, 0.674).normalize() }, uLag: { value: new THREE.Matrix4() }, uT: { value: 0 },
+    uShadow: { value: new THREE.Vector3(0.1470, 0.2738, 0.6038) }, uOrb: { value: new THREE.Vector3() }, uOrbC: { value: new THREE.Color() }
+  };
+  const mat = new THREE.ShaderMaterial({
+    uniforms: uni, vertexColors: true, side: THREE.DoubleSide,
+    vertexShader: `attribute vec2 uv1; uniform mat4 uLag; uniform vec3 uKey, uShadow, uOrb, uOrbC; uniform float uT; varying vec3 vC;
+      void main(){
+        // uv + uv1 = vector from the lock's root: every lock turns around it and never stretches
+        vec3 relO = vec3(uv.x, 1.0 - uv.y, -uv1.x), rootO = position - relO;
+        vec3 rel = mat3(modelMatrix) * relO, root = (modelMatrix * vec4(rootO, 1.0)).xyz, wn = normalize(mat3(modelMatrix) * normal);
+        vec3 lag = (uLag * vec4(rootO, 1.0)).xyz - root;
+        vec3 b = lag * 16.0; b *= 1.9 / (1.90001 + length(b));
+        float t = uT * 1.3; vec3 q = rootO * 7.0;
+        b += vec3(sin(t + q.y + q.z), 0.3 * sin(t * 1.7 + q.x), cos(t * 0.8 + q.x + q.y)) * 0.06;
+        b -= wn * min(dot(b, wn), 0.0) * 0.9;
+        float len = length(rel); vec3 bent = rel + b * (len * color.a);
+        if (len > 1e-5) rel = bent * (len / max(length(bent), 1e-6));
+        float up = clamp(rootO.y, 0.0, 1.0);
+        vec3 wp = root + rel + lag * (0.35 / (1.0 + 5.0 * length(lag))) * up * up;
+        wn = normalize(wn + b * 0.18);
+        vec3 c = color.rgb * mix(vec3(1.0), mix(uShadow, vec3(1.14), smoothstep(-0.60, 0.50, dot(wn, uKey))), 0.25);
+        vec3 L = uOrb - root; float at = exp2(-0.9 * dot(L, L)); L = normalize(L);
+        vec3 e = normalize(cameraPosition - root);
+        float os = smoothstep(-0.20, 0.85, dot(wn, L)), rim = 1.0 - abs(dot(wn, e)); rim *= rim * clamp(0.25 - dot(e, L), 0.0, 1.0);
+        vec3 lit = (c + vec3(0.004, 0.012, 0.030)) * uOrbC * ((os * 0.95 + rim * 1.9) * at * (0.75 + 0.45 * color.a));
+        vC = c * mix(vec3(1.0), uShadow, (1.0 - os) * 0.55) + lit;
+        gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
+      }`,
+    fragmentShader: `varying vec3 vC; void main(){ gl_FragColor = vec4(vC, 1.0);
+      #include <colorspace_fragment>
+      }`
+  });
+  // the light circles Opi and drifts between blues (same as OpiFurLight.cs)
+  const blues = [[0.52, 0.86, 1], [0.30, 0.95, 1], [0.62, 0.70, 1]].map(c => new THREE.Color().setRGB(...c, THREE.SRGBColorSpace));
+  let lt = 0;
+  const orbit = dt => {
+    lt += dt; const a = lt / 9 * 2 * Math.PI, u = (lt / 16 % 1) * 3, i = Math.floor(u) % 3, k = u - Math.floor(u);
+    uni.uOrb.value.set(Math.sin(a + 0.7) * 0.85, 0.62 + 0.34 * Math.sin(a * 0.73 + 0.6), Math.cos(a + 0.7) * 0.85).add(opi.position);
+    uni.uOrbC.value.lerpColors(blues[i], blues[(i + 1) % 3], k * k * (3 - 2 * k)).multiplyScalar(1 + 0.15 * Math.sin(lt * 1.1));
+  };
+
+  const opi = new THREE.Group(); scene.add(opi);
+  const proxy = new THREE.Mesh(new THREE.CapsuleGeometry(0.29, 0.44, 4, 16), new THREE.MeshBasicMaterial({ visible: false }));
+  proxy.position.y = 0.5; opi.add(proxy);
+  new GLTFLoader().load('opi_fur_v04.glb', g => {
+    g.scene.traverse(o => { if (o.isMesh) { o.material = mat; o.frustumCulled = false; } });
+    opi.add(g.scene); msg.remove();
+  }, e => { msg.textContent = `Cargando ${(e.loaded / 1e6).toFixed(1)} MB`; },
+  err => { msg.textContent = 'No se pudo cargar el modelo'; console.error(err); });
+
+  // drag Opi: he follows the finger and comes back when released
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), plane = new THREE.Plane(), hit = new THREE.Vector3(), grab = new THREE.Vector3();
+  const goal = new THREE.Vector3(); let drag = null;
+  const aim = e => { ptr.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); ray.setFromCamera(ptr, cam); };
+  const el = renderer.domElement;
+  el.addEventListener('pointerdown', e => {
+    if (drag !== null) { drag = null; controls.enabled = true; return; }
+    if (!e.isPrimary || e.button) return;
+    aim(e); const h = ray.intersectObject(proxy)[0]; if (!h) return;
+    drag = e.pointerId; controls.enabled = false; e.stopImmediatePropagation(); el.setPointerCapture(e.pointerId);
+    plane.setFromNormalAndCoplanarPoint(cam.getWorldDirection(new THREE.Vector3()), h.point); grab.copy(h.point).sub(opi.position);
+  }, { capture: true });
+  el.addEventListener('pointermove', e => {
+    if (e.pointerId !== drag) return;
+    aim(e); if (ray.ray.intersectPlane(plane, hit)) goal.copy(hit).sub(grab).clampLength(0, 1.2);
+  });
+  const drop = e => { if (e.pointerId === drag) { drag = null; controls.enabled = true; goal.set(0, 0, 0); } };
+  el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
+
+  // fur physics: a ghost follows the body on a spring, the locks bend towards it (same as OpiFurPhysics.cs)
+  const P = new THREE.Vector3(), V = new THREE.Vector3(), W = new THREE.Vector3(), Q = new THREE.Quaternion(), dq = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), tmp = new THREE.Vector3(), vel = new THREE.Vector3(), last = new THREE.Vector3();
+  const step = dt => {
+    const w = 2 * Math.PI * 1.9, k = w * w, c = 2 * 0.2 * w, n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      V.addScaledVector(tmp.copy(opi.position).sub(P), k * h).addScaledVector(V, -c * h); P.addScaledVector(V, h);
+      dq.copy(opi.quaternion).multiply(tmp4.copy(Q).invert()); if (dq.w < 0) dq.set(-dq.x, -dq.y, -dq.z, -dq.w);
+      const s = Math.sqrt(Math.max(0, 1 - dq.w * dq.w)), a = 2 * Math.acos(Math.min(1, dq.w));
+      if (s > 1e-5) W.addScaledVector(tmp.set(dq.x / s, dq.y / s, dq.z / s), k * a * h);
+      W.addScaledVector(W, -c * h);
+      const m = W.length() * h; if (m > 1e-7) Q.premultiply(dq.setFromAxisAngle(tmp.copy(W).normalize(), m)).normalize();
+    }
+    uni.uLag.value.compose(P, Q, one);
+  };
+  const tmp4 = new THREE.Quaternion(), tilt = new THREE.Euler();
+
+  const resize = () => {
+    const w = innerWidth, h = innerHeight, first = !resize.done; resize.done = true;
+    renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    if (first) cam.position.set(0, 0.55, Math.max(2.9, 2.05 / Math.min(1, cam.aspect)));
+  };
+  addEventListener('resize', resize); resize();
+  let t0 = performance.now();
+  renderer.setAnimationLoop(now => {
+    const dt = Math.min(0.05, Math.max(0.001, (now - t0) / 1000)); t0 = now; uni.uT.value += dt;
+    last.copy(opi.position); opi.position.lerp(goal, 1 - Math.exp(-dt * (drag !== null ? 16 : 6)));
+    vel.copy(opi.position).sub(last).divideScalar(dt);
+    tilt.set(THREE.MathUtils.clamp(vel.z * 0.12, -0.35, 0.35), 0, THREE.MathUtils.clamp(-vel.x * 0.12, -0.35, 0.35));
+    opi.quaternion.slerp(tmp4.setFromEuler(tilt), 1 - Math.exp(-dt * 9)); opi.updateMatrixWorld();
+    step(dt); orbit(dt); controls.update(); renderer.render(scene, cam);
+  });
+  window.__opi = { opi, goal, uni, cam, controls, P };
+}
+</script>
+</body>
+</html>
