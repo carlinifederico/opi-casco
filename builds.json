@@ -1,5 +1,33 @@
 [
  {
+  "id": "2026-12-24_casa_luis_v3",
+  "date": "2026-12-24",
+  "scene": "Casa de Luis",
+  "version": "V3",
+  "platform": "XREAL Aura",
+  "pkg": "com.threedar.opi.casaluis3.aura",
+  "file": "2026-12-24_OPI_CasaDeLuis_V3_aura.apk",
+  "parts": [
+   "2026-12-24_OPI_CasaDeLuis_V3_aura.apk.001",
+   "2026-12-24_OPI_CasaDeLuis_V3_aura.apk.002",
+   "2026-12-24_OPI_CasaDeLuis_V3_aura.apk.003"
+  ],
+  "bytes": 235326094,
+  "size_mb": 224.4,
+  "url": "",
+  "thumb": "thumbs/2026-12-24_casa_luis_v3.webp",
+  "title_es": "Casa de Luis V3 · la casa de las puertas (Aura)",
+  "title_en": "Luis's house V3 · House of Doors (Aura)",
+  "desc_es": "Luis quiere salir de su casa y cada puerta lo devuelve adentro. Un día entero en 4 minutos.",
+  "desc_en": "Luis tries to leave his house and every door brings him back in. A whole day in 4 minutes.",
+  "items_es": [],
+  "items_en": [],
+  "issues_es": [],
+  "issues_en": [],
+  "install_es": "",
+  "install_en": ""
+ },
+ {
   "id": "2026-12-23_vertical_slice_v1",
   "date": "2026-12-23",
   "scene": "Vertical Slice",
