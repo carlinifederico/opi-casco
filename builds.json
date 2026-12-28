@@ -1,5 +1,32 @@
 [
  {
+  "id": "2026-12-28_luis_opi_hall_v1",
+  "date": "2026-12-28",
+  "scene": "Casa de Luis",
+  "version": "Hall V1",
+  "platform": "XREAL Aura",
+  "pkg": "com.threedar.opi.casaluis.hall.aura",
+  "file": "2026-12-28_OPI_LuisYOpi_Hall_V1_aura.apk",
+  "parts": [
+   "2026-12-28_OPI_LuisYOpi_Hall_V1_aura.apk.001",
+   "2026-12-28_OPI_LuisYOpi_Hall_V1_aura.apk.002"
+  ],
+  "bytes": 188752698,
+  "size_mb": 180,
+  "url": "",
+  "thumb": "thumbs/2026-12-28_luis_opi_hall_v1.webp",
+  "title_es": "Luis y Opi en el hall · escena fija (Aura)",
+  "title_en": "Luis and Opi in the hall · still scene (Aura)",
+  "desc_es": "Los dos parados en el hall, con el mismo sol. Opi mide 50 cm menos que Luis.",
+  "desc_en": "Both standing in the hall under the same sun. Opi is 50 cm shorter than Luis.",
+  "items_es": [],
+  "items_en": [],
+  "issues_es": [],
+  "issues_en": [],
+  "install_es": "",
+  "install_en": ""
+ },
+ {
   "id": "2026-12-24_casa_luis_v3",
   "date": "2026-12-24",
   "scene": "Casa de Luis",
