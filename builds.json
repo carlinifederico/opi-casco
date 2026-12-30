@@ -1,5 +1,33 @@
 [
  {
+  "id": "2026-12-30_casa_luis_v4",
+  "date": "2026-12-30",
+  "scene": "Casa de Luis",
+  "version": "V4",
+  "platform": "XREAL Aura",
+  "pkg": "com.threedar.opi.casaluis4.aura",
+  "file": "2026-12-30_OPI_CasaDeLuis_V4_aura.apk",
+  "parts": [
+   "2026-12-30_OPI_CasaDeLuis_V4_aura.apk.001",
+   "2026-12-30_OPI_CasaDeLuis_V4_aura.apk.002",
+   "2026-12-30_OPI_CasaDeLuis_V4_aura.apk.003"
+  ],
+  "bytes": 288206168,
+  "size_mb": 274.9,
+  "url": "",
+  "thumb": "thumbs/2026-12-30_casa_luis_v4.webp",
+  "title_es": "Casa de Luis V4 · un día en la casa (Aura)",
+  "title_en": "Luis's house V4 · A day in the house (Aura)",
+  "desc_es": "Luis se viste, junta coraje y no sale. Al final cuelga la camisa y todo vuelve a empezar.",
+  "desc_en": "Luis gets dressed, gathers courage and does not go out. In the end he hangs up his shirt and it all begins again.",
+  "items_es": [],
+  "items_en": [],
+  "issues_es": [],
+  "issues_en": [],
+  "install_es": "",
+  "install_en": ""
+ },
+ {
   "id": "2026-12-24_casa_luis_v3",
   "date": "2026-12-28",
   "scene": "Casa de Luis",
